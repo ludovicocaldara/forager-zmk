@@ -51,3 +51,15 @@ include:
 For more information on ZMK Modules and building locally, see [the ZMK docs page on modules.](https://zmk.dev/docs/features/modules)
 
 To customize behavior of the RGB LED, see [rgbled-widget documentation.](https://github.com/caksoylar/zmk-rgbled-widget)
+
+## Keymap Editor
+
+The repository includes `config/forager.keymap` and `config/forager.json` for
+[Keymap Editor](https://nickcoutsos.github.io/keymap-editor/). Connect this
+repository in the editor and select the Forager keymap. Changes saved by the
+editor update the config keymap, which takes precedence over the shield's default
+keymap when building this repository. The JSON layout follows the shield's
+34-key physical layout. Push the changes to GitHub to trigger a firmware build.
+
+The shield keymap remains the default for other repositories using this project
+as a module; changes to the config keymap do not update that default.
