@@ -11,6 +11,14 @@
 
 / {
     behaviors {
+        bspc_del: backspace_or_delete {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp BSPC>, <&kp DEL>;
+
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
         cmd_hold: command_on_hold {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -101,20 +109,20 @@
         base {
             display-name = "Base (QWERTY)";
             bindings = <
-&kp Q         &kp W        &kp E              &kp R              &cmd_hold LG(T) T  &kp Y          &kp U          &kp I           &kp O          &kp P
+&ht ESC Q     &kp W        &kp E              &kp R              &cmd_hold LG(T) T  &kp Y          &kp U          &kp I           &kp O          &kp P
 &lhm LCTRL A  &lhm LALT S  &lhm LGUI D        &lhm LSHFT F       &kp G              &kp H          &rhm RSHFT J   &rhm RGUI K     &rhm RALT L    &rhm RCTRL SEMI
 &kp Z         &kp X        &cmd_hold LG(C) C  &cmd_hold LG(V) V  &kp B              &kp N          &kp M          &ht SEMI COMMA  &ht COLON DOT  &ht BSLH FSLH
-                                              &lt SYM SPACE      &kp BSPC           &lt NUM ENTER  &lt NAV SPACE
+                                              &lt SYM SPACE      &bspc_del          &lt NUM ENTER  &lt NAV SPACE
             >;
         };
 
         nav {
             display-name = "Navigation";
             bindings = <
-&kp TAB       &kp RS(TAB)  &trans          &trans             &kp PRINTSCREEN  &kp LC(PAGE_DOWN)  &kp PAGE_DOWN  &kp PG_UP     &kp LC(PG_UP)  &kp DELETE
-&kp CAPSLOCK  &trans       &kp C_PREVIOUS  &kp C_PLAY_PAUSE   &kp C_NEXT       &kp LEFT           &kp DOWN       &kp UP_ARROW  &kp RIGHT      &kp BSLH
-&trans        &trans       &kp K_MUTE      &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &trans             &kp HOME       &kp END       &kp LC(SPACE)  &kp LC(SPACE)
-                                           &trans             &trans           &trans             &trans
+&kp TAB       &kp RS(TAB)  &trans          &kp LC(RS(NUMBER_4))  &kp PRINTSCREEN  &kp LC(PAGE_DOWN)  &kp PAGE_DOWN  &kp PG_UP     &kp LC(PG_UP)  &kp DELETE
+&kp CAPSLOCK  &trans       &kp C_PREVIOUS  &kp C_PLAY_PAUSE      &kp C_NEXT       &kp LEFT           &kp DOWN       &kp UP_ARROW  &kp RIGHT      &kp BSLH
+&trans        &trans       &kp K_MUTE      &kp C_VOLUME_DOWN     &kp C_VOLUME_UP  &trans             &kp HOME       &kp END       &kp LC(SPACE)  &kp LC(SPACE)
+                                           &trans                &trans           &trans             &trans
             >;
         };
 
